@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Verona High School Mutundwe</title>
+    <meta name="description"
+        content="Browse the full Verona High School Mutundwe photo gallery — academics, sports, events, MDD, and campus life.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox"><button id="lbClose" class="lightbox-close"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg></button><button id="lbPrev" class="lightbox-nav lightbox-prev"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6" />
+            </svg></button><img id="lbImg" class="lightbox-img" src="" alt="Gallery image"><button id="lbNext"
+            class="lightbox-nav lightbox-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+            </svg></button>
+        <div id="lbCaption"
+            style="position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(245,241,230,.65);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;">
+        </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div id="mobileNav" class="nav-mobile">
+        <a href="index.html" class="nav-mobile-link">Home</a>
+        <a href="about.html" class="nav-mobile-link">About</a>
+        <a href="academics.html" class="nav-mobile-link">Academics</a>
+        <a href="student-life.html" class="nav-mobile-link">Student Life</a>
+        <a href="gallery.html" class="nav-mobile-link">Gallery</a>
+        <a href="admissions.html" class="nav-mobile-link btn btn-orange btn-sm" style="border-radius:6px;">Apply Now</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo">Verona<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="academics.html" class="nav-link">Academics</a></li>
+                <li><a href="student-life.html" class="nav-link">Student Life</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="admissions.html" class="btn btn-orange nav-cta">Apply Now</a></li>
+            </ul>
+            <button id="hamburger" class="nav-hamburger"
+                aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero">
+        <div class="page-hero-bg"><img src="images/students group photo.jpg" alt="Verona students"></div>
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-content">
+            <span class="badge badge-light hero-anim-1">Our Visual Story</span>
+            <h1 class="h1 hero-anim-2">Photo Gallery</h1>
+            <p class="body-lg hero-anim-3">Every photograph tells a story of discipline, energy, achievement, and
+                community. This is Verona.</p>
+        </div>
+    </header>
+
+    <!-- GALLERY -->
+    <section class="gallery-page section">
+        <div class="container">
+            <div class="gallery-filters" data-reveal>
+                <button class="gallery-filter-btn active" data-filter="all">All Photos</button>
+                <button class="gallery-filter-btn" data-filter="academic">Academic</button>
+                <button class="gallery-filter-btn" data-filter="sports">Sports</button>
+                <button class="gallery-filter-btn" data-filter="events">Events &amp; MDD</button>
+                <button class="gallery-filter-btn" data-filter="campus">Campus</button>
+                <button class="gallery-filter-btn" data-filter="community">Community</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Academic -->
+                <div class="gallery-item wide tall" data-reveal data-cat="academic"
+                    data-lightbox="images/assembelly.jpg" data-caption="Morning Assembly">
+                    <img src="images/assembelly.jpg" alt="School Assembly" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Morning Assembly</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="academic" data-lightbox="images/O-level.jpg"
+                    data-caption="O-Level Students">
+                    <img src="images/O-level.jpg" alt="O-Level students" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">O-Level Students</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="academic" data-lightbox="images/A-level students.jpg"
+                    data-caption="A-Level Students">
+                    <img src="images/A-level students.jpg" alt="A-Level students" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">A-Level Students</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="academic" data-lightbox="images/library.jpg"
+                    data-caption="School Library">
+                    <img src="images/library.jpg" alt="School library" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Library</span></div>
+                </div>
+                <div class="gallery-item wide" data-reveal data-cat="academic"
+                    data-lightbox="images/students group photo.jpg" data-caption="Verona Student Community">
+                    <img src="images/students group photo.jpg" alt="Students group photo" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Student Community</span></div>
+                </div>
+
+                <!-- Sports -->
+                <div class="gallery-item" data-reveal data-cat="sports" data-lightbox="images/football.jpg"
+                    data-caption="Football Team">
+                    <img src="images/football.jpg" alt="Football team" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Football Team</span></div>
+                </div>
+                <div class="gallery-item wide" data-reveal data-cat="sports" data-lightbox="images/netball.jpg"
+                    data-caption="Netball Team">
+                    <img src="images/netball.jpg" alt="Netball team" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Netball Team</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="sports" data-lightbox="images/boy sports team.jpg"
+                    data-caption="Boys Sports Team">
+                    <img src="images/boy sports team.jpg" alt="Boys sports team" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Boys Sports Team</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="sports" data-lightbox="images/girl sports team.jpg"
+                    data-caption="Girls Sports Team">
+                    <img src="images/girl sports team.jpg" alt="Girls sports team" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Girls Sports Team</span></div>
+                </div>
+                <div class="gallery-item wide" data-reveal data-cat="sports"
+                    data-lightbox="images/winners of inter house comptition.jpg"
+                    data-caption="Inter-House Competition Winners">
+                    <img src="images/winners of inter house comptition.jpg" alt="Inter house winners" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Inter-House Winners</span></div>
+                </div>
+
+                <!-- Events & MDD -->
+                <div class="gallery-item wide tall" data-reveal data-cat="events" data-lightbox="images/MDD.jpg"
+                    data-caption="Mentorship &amp; Development Day">
+                    <img src="images/MDD.jpg" alt="MDD event" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Mentorship &amp; Development
+                            Day</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="events" data-lightbox="images/MDD1.jpg"
+                    data-caption="MDD Highlights">
+                    <img src="images/MDD1.jpg" alt="MDD highlights" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">MDD Highlights</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="events" data-lightbox="images/MMd.jpg"
+                    data-caption="MDD Celebration">
+                    <img src="images/MMd.jpg" alt="MDD celebration" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">MDD Celebration</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="events" data-lightbox="images/parents on MDD.jpg"
+                    data-caption="Parents at MDD">
+                    <img src="images/parents on MDD.jpg" alt="Parents at MDD" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Parents at MDD</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="events" data-lightbox="images/staff on MDD.jpg"
+                    data-caption="Staff at MDD">
+                    <img src="images/staff on MDD.jpg" alt="Staff at MDD" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Staff at MDD</span></div>
+                </div>
+
+                <!-- Campus -->
+                <div class="gallery-item wide" data-reveal data-cat="campus" data-lightbox="images/airealveiw.jpg"
+                    data-caption="Aerial View — Verona Campus">
+                    <img src="images/airealveiw.jpg" alt="Aerial view of campus" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Campus — Aerial View</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="campus" data-lightbox="images/offices.jpg"
+                    data-caption="Administrative Block">
+                    <img src="images/offices.jpg" alt="School offices" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Administrative Block</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="campus" data-lightbox="images/van.jpg"
+                    data-caption="School Transport">
+                    <img src="images/van.jpg" alt="School van" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">School Transport</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="campus" data-lightbox="images/meals.jpg"
+                    data-caption="School Meals">
+                    <img src="images/meals.jpg" alt="School meals" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Dining &amp; Meals</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="campus" data-lightbox="images/unnamed.jpg"
+                    data-caption="School Grounds">
+                    <img src="images/unnamed.jpg" alt="School grounds" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">School Grounds</span></div>
+                </div>
+
+                <!-- Community -->
+                <div class="gallery-item wide tall" data-reveal data-cat="community"
+                    data-lightbox="images/charles_peter_block.jpg"
+                    data-caption="Katikkiro Charles Peter Mayiga — 10th Anniversary">
+                    <img src="images/charles_peter_block.jpg" alt="Katikkiro at Verona" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Royal Visit — Katikkiro</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="community" data-lightbox="images/bulange again.jpg"
+                    data-caption="Students at Bulange Mengo">
+                    <img src="images/bulange again.jpg" alt="Students at Bulange" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Bulange Mengo Visit</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="community"
+                    data-lightbox="images/students at bulange mengo cleaning.jpg"
+                    data-caption="Community Service at Bulange">
+                    <img src="images/students at bulange mengo cleaning.jpg" alt="Community service" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Community Service</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="community" data-lightbox="images/all staff.jpg"
+                    data-caption="Verona Teaching Staff">
+                    <img src="images/all staff.jpg" alt="All staff" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Our Teaching Staff</span></div>
+                </div>
+                <div class="gallery-item" data-reveal data-cat="community"
+                    data-lightbox="images/addministrative staff.jpg" data-caption="Administrative Staff">
+                    <img src="images/addministrative staff.jpg" alt="Administrative staff" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-overlay-text">Administrative Team</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2 class="h2" data-reveal>Ready to Be Part of This Story?</h2>
+            <p class="body-lg" data-reveal>Every photo you see here is a chapter in the Verona story. Start your own
+                chapter by applying for admission today.</p>
+            <div class="cta-btns" data-reveal>
+                <a href="admissions.html" class="btn btn-white btn-lg">Apply Now</a>
+                <a href="contact.html" class="btn btn-outline-cream btn-lg">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-glow-line"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Verona<span>.</span></div>
+                    <p class="footer-tagline">Where Discipline Meets Leadership.<br>Mutundwe · Kisigula · Wakiso,
+                        Uganda.</p>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Navigate</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="academics.html">Academics</a></li>
+                        <li><a href="student-life.html">Student Life</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Programs</h4>
+                    <ul class="footer-links">
+                        <li><a href="academics.html">O-Level (UCE)</a></li>
+                        <li><a href="academics.html">A-Level (UACE)</a></li>
+                        <li><a href="student-life.html">Sports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Contact</h4>
+                    <div class="footer-contact-item"><svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg><span class="footer-contact-text">+256 700 320 179</span></div>
+                    <div class="footer-contact-item"><svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg><span class="footer-contact-text">veronahighschool@gmail.com</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p class="footer-copy">&copy; 2026 Verona High School Mutundwe. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/lightbox.js"></script>
+</body>
+
+</html>

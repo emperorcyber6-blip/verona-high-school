@@ -1,0 +1,589 @@
+/* ==========================================================================
+   VERONA HIGH SCHOOL — HOMEPAGE STYLES
+   ========================================================================== */
+
+/* ── HERO ── */
+.home-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--olive-dk);
+}
+
+.home-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.home-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(.7);
+    transform-origin: center;
+    transform: scale(1.08);
+    animation: slowZoomOut 14s ease-out forwards;
+}
+
+@keyframes slowZoomOut {
+    0% {
+        transform: scale(1.12)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+.home-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(120deg, rgba(58, 74, 31, .93) 0%, rgba(28, 28, 28, .78) 55%, rgba(240, 90, 40, .12) 100%);
+}
+
+.home-hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 9rem var(--sp-md) 5rem;
+    max-width: var(--container);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-kicker-line {
+    width: 32px;
+    height: 2px;
+    background: var(--orange);
+    border-radius: 2px
+}
+
+.hero-kicker-text {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--orange);
+}
+
+.hero-headline {
+    font-family: var(--ff-head);
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    color: var(--cream);
+    margin-bottom: 1.75rem;
+    max-width: 700px;
+}
+
+.hero-headline em {
+    font-style: italic;
+    color: var(--orange)
+}
+
+.hero-body {
+    color: rgba(245, 241, 230, .72);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 2.75rem;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap
+}
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    color: rgba(245, 241, 230, .4);
+    font-size: .7rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    animation: bounce 2.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0)
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(7px)
+    }
+}
+
+.hero-scroll-hint svg {
+    width: 20px;
+    height: 20px
+}
+
+.home-hero .v-motif {
+    width: 60vw;
+    height: 60vw;
+    color: rgba(245, 241, 230, .045);
+}
+
+.home-hero .v-motif-1 {
+    bottom: -25%;
+    right: -15%;
+    animation-delay: 0s
+}
+
+.home-hero .v-motif-2 {
+    top: -30%;
+    right: 10%;
+    width: 40vw;
+    height: 40vw;
+    color: rgba(240, 90, 40, .05);
+    animation-delay: -5s
+}
+
+/* ── STATS STRIP ── */
+.stats-strip {
+    background: var(--charcoal);
+    padding: 2rem 0
+}
+
+.stats-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-md);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid rgba(245, 241, 230, .06);
+}
+
+.stat-item:last-child {
+    border-right: none
+}
+
+.stat-number {
+    font-family: var(--ff-head);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    display: block;
+    margin-bottom: .35rem;
+}
+
+.stat-suffix {
+    font-size: 2rem
+}
+
+.stat-label {
+    font-size: .68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: rgba(245, 241, 230, .45);
+}
+
+/* ── WHY VERONA ── */
+.why-section {
+    padding: var(--sp-xl) 0;
+    background: var(--cream)
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+}
+
+.why-card {
+    padding: 2.5rem 2rem 2rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(28, 28, 28, .06);
+    box-shadow: var(--shadow-sm);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.why-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--olive));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s var(--ease);
+}
+
+.why-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg)
+}
+
+.why-card:hover::before {
+    transform: scaleX(1)
+}
+
+.why-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: rgba(240, 90, 40, .08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.why-icon svg {
+    width: 28px;
+    height: 28px;
+    color: var(--orange)
+}
+
+.why-title {
+    font-family: var(--ff-head);
+    font-size: 1.45rem;
+    font-weight: 600;
+    margin-bottom: .6rem;
+    color: var(--charcoal)
+}
+
+.why-text {
+    font-size: .9375rem;
+    line-height: 1.72;
+    color: var(--charcoal-muted)
+}
+
+.why-card .card-line {
+    margin-top: 1.5rem
+}
+
+/* ── ABOUT SNAPSHOT ── */
+.about-snap {
+    padding: var(--sp-xl) 0;
+    background: var(--white)
+}
+
+.about-snap-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.about-snap-img-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+}
+
+.about-img-main {
+    grid-column: 1/3;
+    height: 280px;
+    border-radius: var(--radius-lg);
+    overflow: hidden
+}
+
+.about-img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.about-img-sm {
+    height: 180px;
+    border-radius: var(--radius-lg);
+    overflow: hidden
+}
+
+.about-img-sm img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.about-float-badge {
+    position: relative;
+    margin-top: -2.5rem;
+    margin-right: .75rem;
+    align-self: flex-end;
+    background: var(--orange);
+    color: white;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 10px 30px var(--orange-glow);
+    z-index: 2;
+}
+
+.about-float-num {
+    font-family: var(--ff-head);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    display: block
+}
+
+.about-float-lbl {
+    font-size: .65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    opacity: .9;
+    margin-top: .2rem;
+    display: block
+}
+
+.about-snap-content .badge {
+    margin-bottom: 1rem
+}
+
+.about-snap-content .h2 {
+    margin-bottom: .75rem
+}
+
+.about-snap-content .divider {
+    margin-bottom: 1.5rem
+}
+
+.about-snap-content .body-lg {
+    margin-bottom: 2rem;
+    color: var(--charcoal-muted)
+}
+
+.about-milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem
+}
+
+.milestone {
+    display: flex;
+    align-items: flex-start;
+    gap: .875rem
+}
+
+.milestone-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin-top: 6px;
+    flex-shrink: 0
+}
+
+.milestone p {
+    font-size: .9375rem;
+    line-height: 1.6;
+    color: var(--charcoal-lt)
+}
+
+/* ── GALLERY TEASER ── */
+.gallery-teaser {
+    padding: var(--sp-xl) 0;
+    background: var(--charcoal)
+}
+
+.gallery-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.gallery-teaser-grid .gallery-item:first-child {
+    grid-row: 1/3;
+    height: 100%
+}
+
+.gallery-teaser-grid .gallery-item {
+    height: 220px
+}
+
+.gallery-teaser-grid .gallery-item:first-child {
+    height: 100%
+}
+
+.gallery-teaser-grid .gallery-item img {
+    height: 100%
+}
+
+.gallery-view-all {
+    text-align: center;
+    margin-top: 2.5rem
+}
+
+/* ── RECOGNITION ── */
+.recognition-section {
+    padding: var(--sp-xl) 0;
+    background: var(--cream-dk)
+}
+
+.recognition-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.recognition-img {
+    height: 420px;
+    border-radius: var(--radius-lg);
+    overflow: hidden
+}
+
+.recognition-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.recognition-content .badge {
+    margin-bottom: 1rem
+}
+
+.recognition-quote {
+    margin: 2rem 0;
+    padding: 1.5rem 1.75rem;
+    background: var(--white);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.recognition-quote p {
+    font-family: var(--ff-head);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--charcoal)
+}
+
+.recognition-quote cite {
+    display: block;
+    margin-top: .75rem;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--orange);
+    font-style: normal
+}
+
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px) {
+    .why-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .about-snap-inner,
+    .recognition-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem
+    }
+
+    .recognition-img {
+        height: 300px
+    }
+}
+
+@media(max-width:768px) {
+    .stats-inner {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(245, 241, 230, .06)
+    }
+
+    .stat-item:nth-child(even) {
+        border-right: none
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr
+    }
+
+    .about-snap-img-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .gallery-teaser-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .gallery-teaser-grid .gallery-item:first-child {
+        grid-row: auto;
+        grid-column: 1/3
+    }
+}
+
+@media(max-width:480px) {
+    .stats-inner {
+        grid-template-columns: 1fr
+    }
+
+    .hero-headline {
+        font-size: 2.6rem
+    }
+
+    .hero-btns {
+        flex-direction: column
+    }
+
+    .gallery-teaser-grid {
+        grid-template-columns: 1fr
+    }
+
+    .gallery-teaser-grid .gallery-item:first-child {
+        grid-column: auto
+    }
+
+    .cta-btns {
+        flex-direction: column;
+        align-items: center
+    }
+}

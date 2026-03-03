@@ -1,0 +1,613 @@
+/* ==========================================================================
+   VERONA HIGH SCHOOL — ANIMATIONS & MOTION GRAPHICS
+   ========================================================================== */
+
+/* ── FLOATING CARDS ── */
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(.95)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+    }
+}
+
+@keyframes floatLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-60px)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes floatRight {
+    0% {
+        opacity: 0;
+        transform: translateX(60px)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0
+    }
+
+    100% {
+        opacity: 1
+    }
+}
+
+@keyframes scaleIn {
+    0% {
+        opacity: 0;
+        transform: scale(.85)
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+/* ── HERO ENTRANCE ── */
+@keyframes heroTitle {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) skewY(2deg)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) skewY(0)
+    }
+}
+
+@keyframes heroBadge {
+    0% {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes heroDesc {
+    0% {
+        opacity: 0;
+        transform: translateY(30px)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes heroBtns {
+    0% {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes heroLine {
+    0% {
+        width: 0;
+        opacity: 0
+    }
+
+    100% {
+        width: 60px;
+        opacity: 1
+    }
+}
+
+.hero-anim-1 {
+    animation: heroBadge .8s var(--ease) .2s both
+}
+
+.hero-anim-2 {
+    animation: heroTitle 1s var(--ease) .4s both
+}
+
+.hero-anim-3 {
+    animation: heroDesc .8s var(--ease) .7s both
+}
+
+.hero-anim-4 {
+    animation: heroBtns .8s var(--ease) .95s both
+}
+
+.hero-anim-5 {
+    animation: heroLine .8s var(--ease) 1.1s both
+}
+
+/* ── PARALLAX HERO BG ── */
+.parallax-bg {
+    will-change: transform;
+    transition: transform .1s linear
+}
+
+/* ── HOVER GLOW CARD ── */
+.glow-card {
+    position: relative;
+    overflow: hidden
+}
+
+.glow-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from var(--angle, 0deg), transparent 80%, var(--orange) 90%, transparent 100%);
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity .4s;
+    animation: spin 4s linear infinite paused;
+}
+
+.glow-card:hover::before {
+    opacity: 1;
+    animation-play-state: running
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false
+}
+
+@keyframes spin {
+    to {
+        --angle: 360deg
+    }
+}
+
+/* ── SHIMMER LOADING ── */
+@keyframes shimmer {
+    0% {
+        background-position: -400px 0
+    }
+
+    100% {
+        background-position: 400px 0
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg, var(--cream-dk) 25%, var(--cream) 37%, var(--cream-dk) 63%);
+    background-size: 800px 100%;
+    animation: shimmer 1.4s ease-in-out infinite
+}
+
+/* ── UNDERLINE ANIMATE ── */
+.u-line {
+    position: relative;
+    display: inline-block
+}
+
+.u-line::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width .5s var(--ease)
+}
+
+.u-line:hover::after {
+    width: 100%
+}
+
+/* ── NUMBER COUNTER ── */
+.counter-wrap {
+    display: inline-block
+}
+
+.counter {
+    display: inline-block;
+    transition: transform .2s
+}
+
+/* ── STAT STRIP ENTRANCE ── */
+.stat-strip-item {
+    opacity: 0;
+    transform: translateY(20px)
+}
+
+.stat-strip-item.visible {
+    animation: floatUp .6s var(--ease) forwards
+}
+
+.stat-strip-item:nth-child(1) {
+    animation-delay: .1s
+}
+
+.stat-strip-item:nth-child(2) {
+    animation-delay: .25s
+}
+
+.stat-strip-item:nth-child(3) {
+    animation-delay: .4s
+}
+
+.stat-strip-item:nth-child(4) {
+    animation-delay: .55s
+}
+
+/* ── CARD STAGGER ── */
+.card-stagger:nth-child(1) {
+    transition-delay: .05s
+}
+
+.card-stagger:nth-child(2) {
+    transition-delay: .15s
+}
+
+.card-stagger:nth-child(3) {
+    transition-delay: .25s
+}
+
+.card-stagger:nth-child(4) {
+    transition-delay: .35s
+}
+
+.card-stagger:nth-child(5) {
+    transition-delay: .45s
+}
+
+.card-stagger:nth-child(6) {
+    transition-delay: .55s
+}
+
+/* ── TIMELINE DOT PULSE ── */
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(240, 90, 40, .5)
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(240, 90, 40, 0)
+    }
+}
+
+.timeline-dot {
+    animation: pulse 2.5s ease-in-out infinite
+}
+
+/* ── FLOATING SHAPE BACKGROUNDS ── */
+@keyframes bgFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(45deg)
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(48deg)
+    }
+}
+
+@keyframes bgFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-30deg)
+    }
+
+    50% {
+        transform: translateY(20px) rotate(-27deg)
+    }
+}
+
+.bg-shape-1 {
+    animation: bgFloat1 10s ease-in-out infinite
+}
+
+.bg-shape-2 {
+    animation: bgFloat2 13s ease-in-out infinite .5s
+}
+
+.bg-shape-3 {
+    animation: bgFloat1 16s ease-in-out infinite 1s
+}
+
+/* ── CTA PULSE BUTTON ── */
+@keyframes ctaPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(240, 90, 40, .6)
+    }
+
+    60% {
+        box-shadow: 0 0 0 14px rgba(240, 90, 40, 0)
+    }
+}
+
+.btn-pulse {
+    animation: ctaPulse 2.5s ease-in-out infinite
+}
+
+/* ── IMAGE SPOTLIGHT ── */
+@keyframes spotlight {
+
+    0%,
+    100% {
+        background-position: 0% 50%
+    }
+
+    50% {
+        background-position: 100% 50%
+    }
+}
+
+/* ── GALLERY HOVER ── */
+.gallery-item {
+    overflow: hidden;
+    border-radius: var(--radius);
+    position: relative;
+    cursor: pointer
+}
+
+.gallery-item img {
+    transition: transform .6s var(--ease), filter .6s
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(.85)
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(28, 28, 28, .85) 100%);
+    opacity: 0;
+    transition: opacity .4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1
+}
+
+.gallery-overlay-text {
+    color: var(--cream);
+    font-size: .85rem;
+    font-weight: 500;
+    transform: translateY(10px);
+    transition: transform .4s var(--ease)
+}
+
+.gallery-item:hover .gallery-overlay-text {
+    transform: translateY(0)
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .96);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s
+}
+
+.lightbox.open {
+    opacity: 1;
+    pointer-events: all
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: var(--radius);
+    transform: scale(.9);
+    transition: transform .4s var(--ease);
+    object-fit: contain;
+    width: auto;
+    height: auto
+}
+
+.lightbox.open .lightbox-img {
+    transform: scale(1)
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--cream);
+    cursor: pointer;
+    opacity: .7;
+    transition: opacity .2s, transform .3s
+}
+
+.lightbox-close:hover {
+    opacity: 1;
+    transform: rotate(90deg) scale(1.2)
+}
+
+.lightbox-close svg {
+    width: 28px;
+    height: 28px
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(245, 241, 230, .1);
+    border: 1px solid rgba(245, 241, 230, .2);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    cursor: pointer;
+    transition: background .3s, transform .3s
+}
+
+.lightbox-nav:hover {
+    background: var(--orange);
+    transform: translateY(-50%) scale(1.1)
+}
+
+.lightbox-nav svg {
+    width: 22px;
+    height: 22px
+}
+
+.lightbox-prev {
+    left: 1.5rem
+}
+
+.lightbox-next {
+    right: 1.5rem
+}
+
+/* ── MOBILE MENU LINKS ENTRANCE ── */
+.nav-mobile-link {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .4s var(--ease), transform .4s var(--ease), color .3s
+}
+
+.nav-mobile.open .nav-mobile-link {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+.nav-mobile.open .nav-mobile-link:nth-child(1) {
+    transition-delay: .1s
+}
+
+.nav-mobile.open .nav-mobile-link:nth-child(2) {
+    transition-delay: .18s
+}
+
+.nav-mobile.open .nav-mobile-link:nth-child(3) {
+    transition-delay: .26s
+}
+
+.nav-mobile.open .nav-mobile-link:nth-child(4) {
+    transition-delay: .34s
+}
+
+.nav-mobile.open .nav-mobile-link:nth-child(5) {
+    transition-delay: .42s
+}
+
+.nav-mobile.open .nav-mobile-link:nth-child(6) {
+    transition-delay: .50s
+}
+
+/* ── PAGE TRANSITION ── */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background: var(--olive-dk);
+    z-index: 9998;
+    transform: scaleY(1);
+    transform-origin: top;
+    transition: transform .6s var(--ease)
+}
+
+.page-transition.done {
+    transform: scaleY(0)
+}
+
+/* ── HORIZONTAL SCROLL TICKER ── */
+@keyframes ticker {
+    0% {
+        transform: translateX(0)
+    }
+
+    100% {
+        transform: translateX(-50%)
+    }
+}
+
+.ticker-wrap {
+    overflow: hidden;
+    background: var(--orange);
+    padding: .6rem 0
+}
+
+.ticker-inner {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    animation: ticker 22s linear infinite
+}
+
+.ticker-item {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--white);
+    white-space: nowrap
+}
+
+.ticker-dot {
+    color: rgba(255, 255, 255, .5);
+    margin-left: 3rem
+}
+
+/* ── QUOTE FADE ── */
+@keyframes quoteFade {
+
+    0%,
+    25% {
+        opacity: 0;
+        transform: translateY(15px)
+    }
+
+    10%,
+    60% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    75%,
+    100% {
+        opacity: 0;
+        transform: translateY(-15px)
+    }
+}
